@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0px;
+            padding: 0px;
+            background-image: url("https://d2aq6dqxahe4ka.cloudfront.net/assets/uploads/challenges/Impactguru-blog-cover6413106e9053d1678970990.jpg");
+            background-size: cover;
+            
+            background-repeat: no-repeat;
+            height: 50vh;
+            padding-top: 80px;
+        }
+        nav {
+            background: #002766;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-size: 18px;
+        }
+        form {
+            display: inline-block;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+            width: 300px;
+        }
+        input, textarea {
+            display: block;
+            margin: 10px auto;
+            padding: 8px;
+            width: 90%;
+        }
+        button {
+            padding: 10px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    
+    <h2>Register Now</h2>
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="username" required>
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="password" name="password" placeholder="Your Password" required>
+        <input type="confirm password" name="Confirm password" placeholder="Confirm Password" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="text" name="mobile" placeholder="Your Mobile" required>
+        <input type="text" name="address" placeholder="address" required>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
+

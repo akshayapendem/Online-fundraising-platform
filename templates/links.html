@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centered Buttons</title>
+  <style>
+    /* Center the body content */
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f0f0f0;
+      background-image: url("https://d2aq6dqxahe4ka.cloudfront.net/assets/uploads/challenges/Impactguru-blog-cover6413106e9053d1678970990.jpg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      height: 50vh;
+        
+    }
+
+    /* Create a container to hold the buttons */
+    .button-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px; /* Space between buttons */
+    }
+
+    /* Style the buttons */
+    button {
+      padding: 15px 30px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #0c530e;
+      color: white;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+      
+    }
+
+    /* Button hover effect */
+    button:hover {
+      background-color: #0b610f;
+      color: white;
+      
+    }
+    button a{
+            color: white;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+  </style>
+</head>
+<body>
+
+  <div class="button-container">
+    <button ><a href="{% url "home" %}">Home</a></button>
+        <button><a href="{% url "upload" %}">Upload Data</a></button>
+        <button><a href="{% url "view_data" %}">View Data</a></button>
+        <button><a href="{% url "train" %}">Train</a></button>
+        <button><a href="{% url "predict" %}">Prediction</a></button>
+        <button><a href="{% url "graph" %}">Graph</a></button>
+        <button><a href="{% url "admin" %}"> Admin</a></button>
+  </div>
+
+</body>
+</html>

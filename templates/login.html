@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0px;
+            padding: 0px;
+            background-image: url("https://d2aq6dqxahe4ka.cloudfront.net/assets/uploads/challenges/Impactguru-blog-cover6413106e9053d1678970990.jpg");
+            background-size: cover;
+            
+            background-repeat: no-repeat;
+            height: 50vh;
+            padding-top: 150px;
+        
+        }
+        nav {
+            background: #002766;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-size: 18px;
+        }
+        form {
+            display: inline-block;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+            width: 300px;
+        }
+        input {
+            display: block;
+            margin: 10px auto;
+            padding: 8px;
+            width: 90%;
+        }
+        button {
+            padding: 10px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .error {
+            color: red;
+        }
+        .success {
+            color: green;
+        }
+        button a{
+            color: white;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    
+    <h2>Login</h2>
+    {% if message %}
+        <p class="{{ message_type }}">{{ message }}</p>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Your Username" required>
+        <input type="password" name="password" placeholder="Your Password" required>
+        <button type="submit"> <a href="{% url "links" %}" >Login</a></button>
+        <button type="submit"  ><a href="{% url "register" %}" >Register</a></button>
+    </form>
+</body>
+</html>
+
+
+

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Upload </title>
+        <style>
+            body{
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+                text-align: center;
+            }
+            nav {
+                background: #002766;
+                color: white;
+                padding: 10px;
+                text-align: center;
+            }
+            nav a {
+                color: white;
+                text-decoration: none;
+                margin: 15px;
+                font-size: 18px;
+            }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <a href="{% url "home" %}">Home</a>
+            <a href="{% url "upload" %}">Upload Data</a>
+            <a href="{% url "view_data" %}">View Data</a>
+            <a href="{% url "train" %}">Train</a>
+            <a href="{% url "predict" %}">Prediction</a>
+            <a href="{% url "login" %}">Login</a>
+            <a href="{% url "register" %}"> Register</a>
+            <a href="{% url "graph" %}"> Graph</a>
+        </nav>
+
+
+
+
+        <h1> 🔰Upload CSV File🔰 </h1>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="file" required>
+            <button type="submit">Upload</button>
+        </form>
+
+
+        {% if file_path %}
+            <p> CSV file path: {{file_path}} </p>
+        {% endif %}
+    </body>
+
+
+</html>
+
